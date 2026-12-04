@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StopScroll — UI Design Showcase</title>
+  <title>StopScroll — Interactive UI/UX App Showcase</title>
   <style>
     :root {
-      --bg: #0b0f19;
+      --bg: #090d16;
       --surface: #111827;
       --border: #1f2937;
       --text: #f9fafb;
@@ -38,7 +38,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 20px;
+      padding: 10px 20px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
     }
@@ -50,15 +50,15 @@
     }
 
     .brand-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
     }
 
     .brand h1 {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       letter-spacing: -0.01em;
     }
@@ -67,6 +67,7 @@
       font-size: 12px;
       color: var(--muted);
       font-weight: 400;
+      margin-left: 6px;
     }
 
     .controls {
@@ -83,7 +84,8 @@
       padding: 3px;
     }
 
-    .tab-btn {
+    .tab-btn,
+    .action-btn {
       background: transparent;
       color: var(--muted);
       border: none;
@@ -93,6 +95,7 @@
       border-radius: 6px;
       cursor: pointer;
       transition: all 0.15s ease;
+      text-decoration: none;
     }
 
     .tab-btn.active {
@@ -100,40 +103,21 @@
       color: var(--text);
     }
 
-    .tab-btn:hover:not(.active) {
+    .tab-btn:hover:not(.active),
+    .action-btn:hover {
       color: var(--text);
     }
 
-    .cta-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #082f49;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background 0.15s ease;
-    }
-
-    .cta-link:hover {
-      background: var(--accent-hover);
+    .action-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
     }
 
     main {
       position: relative;
       flex: 1;
       width: 100%;
-      background: #0f172a;
-    }
-
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
+      background: #000000;
     }
 
     .loading-hint {
@@ -148,11 +132,17 @@
       font-size: 14px;
       pointer-events: none;
       z-index: 0;
+      text-align: center;
+      padding: 20px;
     }
 
     iframe {
       position: relative;
       z-index: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
     }
   </style>
 </head>
@@ -160,70 +150,72 @@
   <header>
     <div class="brand">
       <div class="brand-dot"></div>
-      <div>
-        <h1>StopScroll — UI <span>Interactive Figma Showcase</span></h1>
-      </div>
+      <h1>StopScroll <span>Interactive UI/UX App</span></h1>
     </div>
 
     <div class="controls">
-      <div class="tab-group" role="tablist" aria-label="Mode Tampilan Figma">
-        <button class="tab-btn active" id="btn-design" type="button" onclick="switchMode('design')">
-          Design Canvas
+      <div class="tab-group" role="tablist" aria-label="Mode Tampilan">
+        <button class="tab-btn active" id="btn-proto" type="button" onclick="switchMode('proto')">
+          App Prototype
         </button>
-        <button class="tab-btn" id="btn-proto" type="button" onclick="switchMode('proto')">
-          Prototype
+        <button class="tab-btn" id="btn-design" type="button" onclick="switchMode('design')">
+          All Screens (Design)
         </button>
       </div>
 
+      <button class="action-btn" id="btn-restart" type="button" onclick="restartPrototype()" title="Muat ulang dari layar awal">
+        ↻ Restart
+      </button>
+
       <a
-        class="tab-btn"
-        style="text-decoration: none; border: 1px solid var(--border);"
+        class="action-btn"
         href="https://github.com/DavinAbielGinting/StopScrollUI"
         target="_blank"
         rel="noopener noreferrer"
       >
-        GitHub Repo
-      </a>
-
-      <a
-        class="cta-link"
-        href="https://www.figma.com/design/i5lhsBveyUSrk3WVj7Ka48/StopScroll---UI?node-id=8-4"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Buka di Figma ↗
+        GitHub
       </a>
     </div>
   </header>
 
   <main>
     <div class="loading-hint">
-      <span>Memuat Figma Embed...</span>
+      <span>Memuat StopScroll App Prototype...</span>
       <span style="font-size: 12px;">Pastikan akses file Figma diset ke <strong>Anyone with the link can view</strong>.</span>
     </div>
 
     <iframe
       id="figma-frame"
-      title="StopScroll — UI Figma Embed"
-      src="https://embed.figma.com/design/i5lhsBveyUSrk3WVj7Ka48/StopScroll---UI?node-id=8-4&embed-host=share"
+      title="StopScroll Interactive UI/UX Prototype"
+      src="https://embed.figma.com/proto/i5lhsBveyUSrk3WVj7Ka48/StopScroll---UI?node-id=8-4&starting-point-node-id=8-4&scaling=scale-down&show-proto-sidebar=0&hide-ui=1&embed-host=share"
       allowfullscreen
     ></iframe>
   </main>
 
   <script>
     const EMBED_URLS = {
-      design: "https://embed.figma.com/design/i5lhsBveyUSrk3WVj7Ka48/StopScroll---UI?node-id=8-4&embed-host=share",
-      proto: "https://embed.figma.com/proto/i5lhsBveyUSrk3WVj7Ka48/StopScroll---UI?node-id=8-4&embed-host=share"
+      proto: "https://embed.figma.com/proto/i5lhsBveyUSrk3WVj7Ka48/StopScroll---UI?node-id=8-4&starting-point-node-id=8-4&scaling=scale-down&show-proto-sidebar=0&hide-ui=1&embed-host=share",
+      design: "https://embed.figma.com/design/i5lhsBveyUSrk3WVj7Ka48/StopScroll---UI?node-id=8-4&embed-host=share"
     };
 
+    let currentMode = "proto";
+
     function switchMode(mode) {
+      currentMode = mode;
       const frame = document.getElementById("figma-frame");
-      const btnDesign = document.getElementById("btn-design");
       const btnProto = document.getElementById("btn-proto");
+      const btnDesign = document.getElementById("btn-design");
+      const btnRestart = document.getElementById("btn-restart");
 
       frame.src = EMBED_URLS[mode];
-      btnDesign.classList.toggle("active", mode === "design");
       btnProto.classList.toggle("active", mode === "proto");
+      btnDesign.classList.toggle("active", mode === "design");
+      btnRestart.style.display = mode === "proto" ? "inline-block" : "none";
+    }
+
+    function restartPrototype() {
+      const frame = document.getElementById("figma-frame");
+      frame.src = EMBED_URLS.proto;
     }
   </script>
 </body>
