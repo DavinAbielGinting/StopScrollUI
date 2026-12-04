@@ -3,7 +3,7 @@
 Repositori showcase untuk proyek desain UI/UX **StopScroll**.
 
 > **Live Interactive Embed (GitHub Pages):**
-> 👉 **[Buka Interactive Figma Showcase](https://USERNAME.github.io/NAMA-REPO/)** *(ganti `USERNAME` dan `NAMA-REPO` setelah mengaktifkan GitHub Pages)*
+> 👉 **[Buka Interactive Figma Showcase](https://davinabielginting.github.io/StopScrollUI/)**
 
 🔗 **[Lihat File Asli di Figma](https://www.figma.com/design/i5lhsBveyUSrk3WVj7Ka48/StopScroll---UI?node-id=8-4)**
 
@@ -22,7 +22,7 @@ Repositori showcase untuk proyek desain UI/UX **StopScroll**.
 *(Opsional: export frame utama dari Figma ke folder `assets/`, lalu tampilkan di sini sebagai preview gambar)*
 
 ```markdown
-[![StopScroll UI Preview](assets/cover.png)](https://USERNAME.github.io/NAMA-REPO/)
+[![StopScroll UI Preview](assets/cover.png)](https://davinabielginting.github.io/StopScrollUI/)
 ```
 
 ---
