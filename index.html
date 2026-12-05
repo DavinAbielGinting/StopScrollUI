@@ -5,119 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StopScroll — Interactive UI/UX App Showcase</title>
   <style>
-    :root {
-      --bg: #090d16;
-      --surface: #111827;
-      --border: #1f2937;
-      --text: #f9fafb;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
-      --btn-bg: #1e293b;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    html,
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
+      width: 100%;
       height: 100dvh;
       overflow: hidden;
-    }
-
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 20px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 10px #22c55e;
-    }
-
-    .brand h1 {
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    .brand span {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 400;
-      margin-left: 6px;
-    }
-
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .tab-group {
-      display: inline-flex;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 3px;
-    }
-
-    .tab-btn,
-    .action-btn {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 500;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      text-decoration: none;
-    }
-
-    .tab-btn.active {
-      background: var(--btn-bg);
-      color: var(--text);
-    }
-
-    .tab-btn:hover:not(.active),
-    .action-btn:hover {
-      color: var(--text);
-    }
-
-    .action-btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
+      background: #000000;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     main {
       position: relative;
-      flex: 1;
       width: 100%;
-      background: #000000;
+      height: 100%;
     }
 
     .loading-hint {
@@ -128,7 +34,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      color: var(--muted);
+      color: #9ca3af;
       font-size: 14px;
       pointer-events: none;
       z-index: 0;
@@ -147,37 +53,6 @@
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="brand-dot"></div>
-      <h1>StopScroll <span>Interactive UI/UX App</span></h1>
-    </div>
-
-    <div class="controls">
-      <div class="tab-group" role="tablist" aria-label="Mode Tampilan">
-        <button class="tab-btn active" id="btn-proto" type="button" onclick="switchMode('proto')">
-          App Prototype
-        </button>
-        <button class="tab-btn" id="btn-design" type="button" onclick="switchMode('design')">
-          All Screens (Design)
-        </button>
-      </div>
-
-      <button class="action-btn" id="btn-restart" type="button" onclick="restartPrototype()" title="Muat ulang dari layar awal">
-        ↻ Restart
-      </button>
-
-      <a
-        class="action-btn"
-        href="https://github.com/DavinAbielGinting/StopScrollUI"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        GitHub
-      </a>
-    </div>
-  </header>
-
   <main>
     <div class="loading-hint">
       <span>Memuat StopScroll App Prototype...</span>
@@ -185,38 +60,10 @@
     </div>
 
     <iframe
-      id="figma-frame"
       title="StopScroll Interactive UI/UX Prototype"
       src="https://embed.figma.com/proto/i5lhsBveyUSrk3WVj7Ka48/StopScroll---UI?node-id=8-4&starting-point-node-id=8-4&scaling=scale-down&show-proto-sidebar=0&hide-ui=1&embed-host=share"
       allowfullscreen
     ></iframe>
   </main>
-
-  <script>
-    const EMBED_URLS = {
-      proto: "https://embed.figma.com/proto/i5lhsBveyUSrk3WVj7Ka48/StopScroll---UI?node-id=8-4&starting-point-node-id=8-4&scaling=scale-down&show-proto-sidebar=0&hide-ui=1&embed-host=share",
-      design: "https://embed.figma.com/design/i5lhsBveyUSrk3WVj7Ka48/StopScroll---UI?node-id=8-4&embed-host=share"
-    };
-
-    let currentMode = "proto";
-
-    function switchMode(mode) {
-      currentMode = mode;
-      const frame = document.getElementById("figma-frame");
-      const btnProto = document.getElementById("btn-proto");
-      const btnDesign = document.getElementById("btn-design");
-      const btnRestart = document.getElementById("btn-restart");
-
-      frame.src = EMBED_URLS[mode];
-      btnProto.classList.toggle("active", mode === "proto");
-      btnDesign.classList.toggle("active", mode === "design");
-      btnRestart.style.display = mode === "proto" ? "inline-block" : "none";
-    }
-
-    function restartPrototype() {
-      const frame = document.getElementById("figma-frame");
-      frame.src = EMBED_URLS.proto;
-    }
-  </script>
 </body>
 </html>
